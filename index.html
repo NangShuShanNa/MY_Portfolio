@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY_PORTFOLIO</title>
+    <link rel="stylesheet" href="./src/assets/main.css" />
+
+</head>
+<body>
+    <div id="app">
+      <nav>
+        <div class="logo-container">
+            <img src="./src/assets/Logo.png" alt="MY LOGO" class="logo" @click="scrollToTop">
+        </div>
+
+          <!-- Hamburger toggle button -->
+         <button class="menu-toggle" @click="toggleMenu">
+          &#9776; <!-- Hamburger icon -->
+        </button>
+
+        <div class="nav-container" :class="{open : menuOpen}">
+            <a v-for="(link,index) in navLinks"
+            :key="index"
+            :href="'#' + link.id"
+            @click.prevent="scrollToSection(link.id)">
+            {{link.text}}
+        </a>
+        </div>
+        
+      </nav>
+      <main>
+        <!-- Home Section -->
+        <section id="home">
+            <div class="home-container">
+              <div class="home-text">
+                <h3>{{ sections[0].introducation }}</h3>
+                <h1>{{ sections[0].name }}</h1>
+                <h2>{{ sections[0].title }}</h2>
+                <h3 class="text-animation">{{ sections[0].content }}</h3>
+                
+                <button @click="scrollToSection('resume')" class="cta-button">
+                  {{ sections[0].ctaText }}
+                </button>
+              </div>
+              <img :src="sections[0].Image" alt="Profile Image" class="home-image" />
+            </div>
+          </section>
+          
+        <!-- About Section -->
+        <section id="about">
+            <h2>{{sections[1].title}}</h2>
+            <br>
+             <h3>{{sections[1].content}}</h3>
+             <div class="about-detail">
+                <h3>Education</h3>
+                <ul>
+                    <li v-for="(education, index) in sections[1].Education" :key="index">
+                    {{education}}
+                    </li>
+                </ul>
+             </div>
+        </section>
+         <!-- Skills Section -->
+          <section class="skills">
+            <h2>{{sections[2].title}}</h2>
+            <h3>{{sections[2].content}}</h3>
+            <div class="skill_container">
+                <div v-for="skill in sections[2].technicalSkills"
+                :key="name" class="skill">
+                <h3>{{skill.name}}</h3>
+                <div class="skill-bar">
+                    <div class="skill-level" :style="{ width:skill.level + '%'}"></div>
+                </div>
+                </div>
+            </div>
+          </section>
+            <!-- Resume Section -->
+             <section id="resume">
+                <h2>{{sections[3].title}}</h2>
+                <h3>{{sections[3].content}}</h3>
+                <ul>
+                    <li v-for="(highlight,index) in sections[3].highlights"
+                    :key="index">
+                    {{highlight}}
+                </li>
+                </ul>
+                <a :href="sections[3].downloadLink" download class="download-button">
+                 {{sections[3].ctaText}}
+                </a>
+
+             </section>
+             <!-- Contact Section -->
+              <section id="contact">
+                <h2>{{ sections[4].title }}</h2>
+                <p>{{ sections[4].content }}</p>
+                <div class="contact-method">
+                    <p>Email: {{sections[4].email}}</p>
+                    <div class="social-link">
+                        <a v-for="social in sections[4].socialMedia"
+                        :key="social.platform"
+                        :href="social.link" class="social-link">
+                    {{social.platform}}</a>
+                    </div>
+                </div>
+              </section>
+      </main>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        let app=Vue.createApp({
+            data: function(){
+                return{
+                    menuOpen: false,
+                    navLinks :[
+                        { id: 'home', text: ' Home ' },
+                        { id: 'about', text: ' About ' },
+                        { id: 'skills', text: ' Skills ' },
+                        { id: 'resume', text: ' Resume ' },
+                        { id: 'contact', text: ' Contact ' },
+                        { id: 'mode', text: ' Mode ' },
+                    ],
+                    sections: [
+                        {
+                            id : 'home',
+                            introducation:'Hello,it is Me',
+                            name:'Zanz',
+                            title: 'I am a Software Developer',
+                            content :'Welcome to my portfolio website!',
+                            Image: './src/assets/profile.png',
+                            ctaText: 'View My Resume',
+                            ctaLink: '#projects'
+                       },
+                       {
+                            id: 'about',
+                            title:'About Me',
+                            content: 'I am ZANZ, a dedicated software engineer with a Bachelor’s degree in Software Engineering from Chiang Mai University (CMU). I specialize in building responsive, efficient, and user-friendly web applications using modern technologies such as Vue.js and JavaScript. With a strong foundation in both frontend and backend development, I enjoy solving complex problems and turning ideas into real-world solutions. Passionate about continuous learning and collaboration, I strive to create impactful software that improves user experiences and drives innovation.',
+                            Education:['School for Shan State Nationalities Youth','Beam Education Foundation','Chiang Mai University'],
+
+                        },
+                        {
+                            id: 'skills',
+                            title:'My Skills',
+                            content: 'Here are my core competencies',
+                            technicalSkills: [
+                                {name: 'HTML', level:90},
+                                {name: 'CSS' , level:80},
+                                {name: 'JAVA SCRIPT' , level:50},
+                                {name: 'VUE' , level:30},
+                                
+                            ],
+                            tools:['Canva', 'GitHub', 'Fork', 'Vs_Code']   
+                        },
+                        {
+                            id: 'resume',
+                            title:'My Resume',
+                            content:'Download my Qualifcations',
+                            ctaText:'Download',
+                            downloadLink:'./documents/resume.pdf',
+                             highlights: [
+                            'Certified Vue.js Developer',
+                            '5+ completed projects',
+                            'Available for freelance work'
+                            ]
+
+                        },
+                        {
+                            id: 'contact',
+                            title: 'Get In Touch',
+                            content: "Let's work together! Reach out via any of these channels:",
+                            email: 'zushanar@gmail.com',
+                            socialMedia: [
+                                { platform: 'Facebook', link: 'https://www.facebook.com/julia.zuzu.52' },
+                                { platform: 'GitHub', link: 'https://github.com/NangShuShanNa' }
+                                
+                            ],
+                            formFields: ['name', 'email', 'message']
+                        }
+
+                    ]
+
+                }
+
+            },
+            methods: {
+            scrollToSection(sectionId) {
+             const element = document.getElementById(sectionId);
+            if (element) element.scrollIntoView({ behavior: 'smooth' });
+            this.menuOpen = false; // close menu on mobile after clicking
+             },
+             scrollToTop() {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+             this.menuOpen = false;
+             },
+            toggleMenu() {
+            this.menuOpen = !this.menuOpen;
+             }
+            }
+
+        })
+        app.mount('#app')
+
+    </script>
+    
+</body>
+</html>
